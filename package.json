@@ -1,0 +1,27 @@
+{
+  "name": "automation-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone AI-assisted automation project for Namodesi/Goodesi full flow and API analysis",
+  "type": "commonjs",
+  "scripts": {
+    "env:check": "node scripts/quality/validate-env.js",
+    "pw:install": "playwright install chromium",
+    "test:web": "playwright test tests/web/guest-user-fullflow.spec.js",
+    "test:auth": "playwright test tests/web/authenticated-user-flow.spec.js",
+    "test:full": "playwright test",
+    "api:scan": "node scripts/api/discover-routes.js",
+    "api:probe": "node scripts/api/probe-endpoints.js",
+    "api:probe:auth": "node scripts/api/probe-auth-endpoints.js",
+    "analyze": "node scripts/ai/summarize-results.js",
+    "report:ui": "node scripts/ui/generate-dashboard.js",
+    "report:serve": "node scripts/ui/serve-dashboard.js",
+    "report:check": "node scripts/ui/check-dashboard.js",
+    "run:all": "node scripts/run-all.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "dotenv": "^17.3.1",
+    "glob": "^13.0.6"
+  }
+}
